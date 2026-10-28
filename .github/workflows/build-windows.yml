@@ -1,4 +1,4 @@
-name: Build Windows portable prototype
+name: Build Windows portable MVP
 
 on:
   workflow_dispatch:
@@ -20,12 +20,14 @@ jobs:
           dotnet-version: '10.0.x'
       - name: Restore
         run: dotnet restore src/UniversalBrowserLock/UniversalBrowserLock.csproj
+      - name: Compile Release build
+        run: dotnet build src/UniversalBrowserLock/UniversalBrowserLock.csproj -c Release --no-restore
       - name: Publish self-contained Windows x64 application
         run: dotnet publish src/UniversalBrowserLock/UniversalBrowserLock.csproj -c Release -r win-x64 --self-contained true -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true -p:EnableCompressionInSingleFile=true -o artifacts/UniversalBrowserLock-win-x64
       - name: Upload build artifact
         uses: actions/upload-artifact@v4
         with:
-          name: UniversalBrowserLock-win-x64-prototype
+          name: UniversalBrowserLock-win-x64-MVP
           path: artifacts/UniversalBrowserLock-win-x64/
           if-no-files-found: error
           retention-days: 14
