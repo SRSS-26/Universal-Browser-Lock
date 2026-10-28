@@ -1,0 +1,49 @@
+<Window x:Class="UniversalBrowserLock.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Universal Browser Lock — Prototype" Height="620" Width="900"
+        MinHeight="560" MinWidth="760" WindowStartupLocation="CenterScreen"
+        Background="#0B1020" Foreground="#F5F7FF">
+  <Grid Margin="30">
+    <Grid.RowDefinitions>
+      <RowDefinition Height="Auto"/><RowDefinition Height="*"/><RowDefinition Height="Auto"/>
+    </Grid.RowDefinitions>
+    <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+      <Border Width="46" Height="46" CornerRadius="14" Background="#1D2B4A" Margin="0,0,14,0">
+        <TextBlock Text="&#xE72E;" FontFamily="Segoe MDL2 Assets" FontSize="24" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+      </Border>
+      <StackPanel>
+        <TextBlock Text="Universal Browser Lock" FontSize="25" FontWeight="SemiBold"/>
+        <TextBlock Text="Windows 11 · Local prototype" Foreground="#AAB6D3" Margin="0,4,0,0"/>
+      </StackPanel>
+    </StackPanel>
+    <Grid Grid.Row="1" Margin="0,30,0,20">
+      <Grid.ColumnDefinitions><ColumnDefinition Width="1.1*"/><ColumnDefinition Width="20"/><ColumnDefinition Width="0.9*"/></Grid.ColumnDefinitions>
+      <Border Grid.Column="0" Background="#121A2E" BorderBrush="#273653" BorderThickness="1" CornerRadius="20" Padding="24">
+        <StackPanel>
+          <TextBlock Text="Security overview" FontSize="20" FontWeight="SemiBold" Margin="0,0,0,18"/>
+          <TextBlock Text="Browser coverage" Foreground="#AAB6D3"/>
+          <TextBlock Text="Chrome · Edge · Firefox · Brave · Opera" TextWrapping="Wrap" Margin="0,5,0,16"/>
+          <TextBlock Text="Protection status" Foreground="#AAB6D3"/>
+          <TextBlock Text="Prototype only — not enforcing a system lock" Foreground="#FFCC80" TextWrapping="Wrap" Margin="0,5,0,16"/>
+          <TextBlock Text="Recommended baseline" Foreground="#AAB6D3"/>
+          <TextBlock Text="Use a standard Windows account, strong Windows sign-in, and BitLocker where available." TextWrapping="Wrap" Margin="0,5,0,0"/>
+        </StackPanel>
+      </Border>
+      <Border Grid.Column="2" Background="#121A2E" BorderBrush="#273653" BorderThickness="1" CornerRadius="20" Padding="24">
+        <StackPanel>
+          <TextBlock Text="Unlock preview" FontSize="20" FontWeight="SemiBold" Margin="0,0,0,8"/>
+          <TextBlock Text="This screen demonstrates the intended experience. It does not authenticate or lock the computer." Foreground="#AAB6D3" TextWrapping="Wrap" Margin="0,0,0,20"/>
+          <TextBlock Text="Master password" Margin="0,0,0,7"/>
+          <PasswordBox x:Name="DemoPassword" Height="42" Padding="10" Background="#0B1020" Foreground="White" BorderBrush="#354563"/>
+          <Button Content="Preview unlock interaction" Click="PreviewUnlock_Click" Height="44" Margin="0,14,0,0" Background="#5B8DEF" Foreground="White" BorderThickness="0" FontWeight="SemiBold"/>
+          <TextBlock x:Name="StatusText" Text="Demo only: no password is stored or checked." TextWrapping="Wrap" Foreground="#AAB6D3" Margin="0,14,0,0"/>
+          <Separator Margin="0,22,0,18" Background="#273653"/>
+          <TextBlock Text="Recovery" FontWeight="SemiBold" FontSize="16"/>
+          <TextBlock Text="Planned: verified email + phone, single-use recovery codes, expiry, rate limits, and alerts. No messages are sent by this prototype." Foreground="#AAB6D3" TextWrapping="Wrap" Margin="0,8,0,0"/>
+        </StackPanel>
+      </Border>
+    </Grid>
+    <TextBlock Grid.Row="2" Text="Security notice: no software can be guaranteed unhackable. Do not rely on a visual overlay to protect browser data." Foreground="#FFCC80" TextWrapping="Wrap"/>
+  </Grid>
+</Window>
