@@ -1,22 +1,20 @@
-# Build the Windows EXE without installing developer tools on your PC
+# Build the Windows application without installing a local SDK
 
-This starter includes a GitHub Actions workflow that compiles the WPF project on a temporary GitHub-hosted Windows runner. Your Windows PC does not need Visual Studio or the .NET SDK. A GitHub account and repository are required; GitHub Actions availability/quotas depend on your account and repository settings.
+The GitHub Actions workflow compiles the app on a temporary hosted Windows runner. Your Windows PC does not need Visual Studio or the .NET SDK.
 
-## Important limitation
+1. Open the repository's [Actions page](https://github.com/ronnie-sr/Universal-Browser-Lock/actions).
+2. Select **Build Windows portable prototype**.
+3. Select **Run workflow** if no recent build is running.
+4. Wait for the run to finish. Open the successful run and download `UniversalBrowserLock-win-x64-prototype`.
+5. Extract the ZIP on Windows 11 and run `UniversalBrowserLock.exe`.
 
-This produces a **self-contained prototype EXE**, not a finished security product. It does not yet enforce a system-wide browser lock, implement master-password authentication, or implement email/SMS recovery. Do not rely on it to protect private information.
+The build is self-contained for Windows x64. SmartScreen may warn because it is not code-signed. Inspect the repository and workflow before running it. Build artifacts are retained for 14 days.
 
-## Steps
+## First run and recovery
+- Create a unique password of at least 12 characters.
+- Save the ten recovery codes offline; each code works once.
+- If you lose your password but still have an unused recovery code, redeem it at the unlock screen. Then change your password and rotate recovery codes if needed.
+- If you lose both the password and every unused recovery code, the app cannot recover the old password. Do not delete or modify its settings file casually.
 
-1. Sign in to GitHub and create a **private** repository named `UniversalBrowserLock`.
-2. Upload the contents of this folder to the repository's default branch (`main`), keeping the `.github/workflows/build-windows.yml` path intact.
-3. Open the repository's **Actions** tab and select **Build Windows portable prototype**.
-4. Click **Run workflow**. Review the workflow source before running it.
-5. When the workflow succeeds, open that run and download the `UniversalBrowserLock-win-x64-prototype` artifact.
-6. Extract the artifact on Windows 11 and run `UniversalBrowserLock.exe`.
-
-The artifact is a self-contained Windows x64 build, so the target PC does not need the .NET runtime installed separately. SmartScreen may still show a warning because the build is not code-signed. Do not bypass warnings unless you have inspected the source and trust the build process.
-
-## Before production use
-
-Implement and independently test credential verification, secure recovery, rate limiting, Windows session integration, service hardening, update integrity, and uninstall/recovery procedures. Obtain explicit approval before configuring email/SMS providers, adding secrets, paying for services, installing a service, or enabling automatic lock enforcement.
+## Scope
+The app's local authentication and idle lock protect its own UI only. This build does not block browsers from launching directly and does not provide email/SMS recovery. Do not use it as the sole protection for sensitive data.
