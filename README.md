@@ -3,7 +3,7 @@
 **Current status: functional local-authentication MVP under development. Not production-ready.** The app now has password setup and verification, DPAPI-protected local settings, one-time recovery codes, an application-window idle lock, manual lock, password change, and optional per-user startup.
 
 ## Download a Windows build
-Open [GitHub Actions](https://github.com/ronnie-sr/Universal-Browser-Lock/actions), select **Build Windows portable prototype**, and download the artifact from the latest successful run. If no successful run is available, open the workflow and select **Run workflow**.
+Open [GitHub Actions](https://github.com/ronnie-sr/Universal-Browser-Lock/actions), select **Build Windows portable MVP**, and download the artifact from the latest successful run. If no successful run is available, open the workflow and select **Run workflow**.
 
 The build is self-contained for Windows x64; no .NET SDK or Visual Studio is required on your PC. The artifact is not code-signed.
 
