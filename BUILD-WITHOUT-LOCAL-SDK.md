@@ -3,9 +3,9 @@
 The GitHub Actions workflow compiles the app on a temporary hosted Windows runner. Your Windows PC does not need Visual Studio or the .NET SDK.
 
 1. Open the repository's [Actions page](https://github.com/ronnie-sr/Universal-Browser-Lock/actions).
-2. Select **Build Windows portable prototype**.
+2. Select **Build Windows portable MVP**.
 3. Select **Run workflow** if no recent build is running.
-4. Wait for the run to finish. Open the successful run and download `UniversalBrowserLock-win-x64-prototype`.
+4. Wait for the run to finish. Open the successful run and download `UniversalBrowserLock-win-x64-MVP`.
 5. Extract the ZIP on Windows 11 and run `UniversalBrowserLock.exe`.
 
 The build is self-contained for Windows x64. SmartScreen may warn because it is not code-signed. Inspect the repository and workflow before running it. Build artifacts are retained for 14 days.
